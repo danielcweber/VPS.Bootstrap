@@ -22,7 +22,7 @@ loginctl enable-linger podmanuser
 read -p "Repository URL to clone: " repo_url < /dev/tty
 repo_name=$(basename "$repo_url" .git)
 
-git clone --recurse-submodules -b hetzner "$repo_url" "/opt/$repo_name" < /dev/tty
+git clone --recurse-submodules "$repo_url" "/opt/$repo_name" < /dev/tty
 
 cd "/opt/$repo_name"
 /bin/bash ./setup.sh
