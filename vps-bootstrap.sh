@@ -15,6 +15,9 @@ apt-get -y install uidmap passt
 # User podmanuser einrichten,
 useradd --create-home --uid 1000 --user-group --shell /bin/bash podmanuser
 usermod --add-subuids 100000-165535 --add-subgids 100000-165535 podmanuser
+mkdir --parents /home/podmanuser/.ssh
+cp /root/.ssh/authorized_keys /home/podmanuser/.ssh/authorized_keys
+chmod o=r /home/podmanuser/.ssh/authorized_keys
 
 # podmanuser erlauben, auch ohne Anmeldung Anwendungen auszuführen
 loginctl enable-linger podmanuser
