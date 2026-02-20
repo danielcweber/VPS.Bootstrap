@@ -7,10 +7,7 @@ apt-get -y upgrade
 apt-get -y install git
 
 # Basic podman
-apt-get -y install podman podman-compose aardvark-dns
-
-# Für Rootless podman
-apt-get -y install uidmap passt
+apt-get -y install podman podman-compose aardvark-dns uidmap passt
 
 #sudoer dcw anlegen
 useradd --create-home --shell /bin/bash dcw
