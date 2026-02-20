@@ -12,6 +12,15 @@ apt-get -y install podman podman-compose aardvark-dns
 # Für Rootless podman
 apt-get -y install uidmap passt
 
+#sudoer dcw anlegen
+useradd --create-home --shell /bin/bash dcw
+usermod -aG sudo dcw
+mkdir --parents /home/dcw/.ssh
+cp /root/.ssh/authorized_keys /home/dcw/.ssh/
+chown -R dcw:dcw /home/dcw/.ssh
+chmod 700 /home/dcw/.ssh
+chmod 600 /home/dcw/.ssh/authorized_keys
+
 # User podmanuser einrichten,
 useradd --create-home --uid 1000 --user-group --shell /bin/bash podmanuser
 usermod --add-subuids 100000-165535 --add-subgids 100000-165535 podmanuser
