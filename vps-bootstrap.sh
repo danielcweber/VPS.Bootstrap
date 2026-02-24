@@ -11,6 +11,9 @@ apt-get -y install podman podman-compose aardvark-dns uidmap passt
 
 #sudoer dcw anlegen
 useradd --create-home --shell /bin/bash dcw
+read -sp "Enter password for dcw: " dcw_password < /dev/tty
+echo ""
+echo "dcw:$dcw_password" | chpasswd
 usermod -aG sudo dcw
 mkdir --parents /home/dcw/.ssh
 cp /root/.ssh/authorized_keys /home/dcw/.ssh/
